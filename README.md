@@ -1,0 +1,57 @@
+# Race for the Cure
+
+A 4-player co-op and 4v4 versus zombie shooter where the infected coordinate -- and the other survivors might be worse than the dead.
+
+**Working title.** Final title TBD.
+
+## Systems
+
+| System | Status | Doc |
+|--------|--------|-----|
+| Survivor Spawn Anchor | Implemented | [gdd/systems/survivor-spawn-anchor.md](gdd/systems/survivor-spawn-anchor.md) |
+| Scene Restart Trigger | Implemented | [gdd/systems/restart-trigger.md](gdd/systems/restart-trigger.md) |
+
+## Maps
+
+| Map | Status | Doc |
+|-----|--------|-----|
+| Sandbox | Grey-box complete | [gdd/maps/sandbox.md](gdd/maps/sandbox.md) |
+
+## Documentation
+
+- **Game Design Document:** [gdd/](gdd/README.md) -- living design reference for maps, systems, and game-wide decisions
+- **Product context:** [app_dev/](app_dev/) -- brand, stack, requirements backlog
+
+## Project Structure
+
+```
+L4D2Clone/
+  My project/               Unity project root
+    Assets/
+      Scripts/
+        Runtime/            Game code
+        Tests/
+          EditMode/         Fast, scene-free tests
+          PlayMode/         Tests that need Unity lifecycle / scenes
+      Scenes/
+        Test/               Dev-only scenes (sandbox, etc.)
+  gdd/                      Game Design Document
+  app_dev/                  Brand, stack, requirements (product phase)
+  ignore/                   Gitignored scratch (test plans, etc.)
+```
+
+## Getting Started
+
+1. Open the Unity project at `My project/` in Unity 6000.4.2f1 or later.
+2. Let the project import and compile.
+3. Open `Assets/Scenes/Test/Sandbox.unity` to explore the test map.
+4. Press Play. Press **F5** at any time to reload the scene.
+
+## Running Tests
+
+**Window > General > Test Runner**
+
+- **EditMode** tab -- fast unit tests (no Play mode needed)
+- **PlayMode** tab -- integration tests that enter Play mode briefly
+
+Click **Run All** in each tab.

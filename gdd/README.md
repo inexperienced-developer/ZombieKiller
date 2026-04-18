@@ -1,0 +1,27 @@
+# Race for the Cure -- Game Design Document
+
+Living game design documentation. This is the authoritative reference for what each system does, why it exists, and how it fits into the game. Written for designers, new team members, and future-you.
+
+## Index
+
+### Maps
+| Map | Purpose | Status | Doc |
+|-----|---------|--------|-----|
+| Sandbox | Internal grey-box for testing every gameplay system in isolation | Blocked-out | [maps/sandbox.md](maps/sandbox.md) |
+
+### Systems
+| System | Epic | Status | Doc |
+|--------|------|--------|-----|
+| Survivor Spawn Anchor | 1 -- Core Survivor Gameplay | Implemented | [systems/survivor-spawn-anchor.md](systems/survivor-spawn-anchor.md) |
+| Scene Restart Trigger | 1 -- Core Survivor Gameplay | Implemented | [systems/restart-trigger.md](systems/restart-trigger.md) |
+
+---
+
+## Context
+
+- **Product vision & brand:** [`app_dev/02_brand_guidelines.md`](../app_dev/02_brand_guidelines.md)
+- **Stack & deployment:** [`app_dev/03_stack_requirements.md`](../app_dev/03_stack_requirements.md)
+- **Stack evaluation:** [`app_dev/04_stack_evaluation.md`](../app_dev/04_stack_evaluation.md)
+- **Backlog (epics, features, stories):** [`app_dev/05_requirements.md`](../app_dev/05_requirements.md)
+
+The GDD builds out alongside the code. When a system ships, its doc lands here. When a system changes, its doc updates.
