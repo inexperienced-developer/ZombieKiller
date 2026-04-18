@@ -12,6 +12,8 @@ Living game design documentation. This is the authoritative reference for what e
 ### Systems
 | System | Epic | Status | Doc |
 |--------|------|--------|-----|
+| SOLoader + SOConstants | Cross-cutting utility | Implemented | [systems/so-loader.md](systems/so-loader.md) |
+| Input Channel | 1 -- Core Survivor Gameplay (pre-work for Epic 18) | Implemented | [systems/input-channel.md](systems/input-channel.md) |
 | Survivor Spawn Anchor | 1 -- Core Survivor Gameplay | Implemented | [systems/survivor-spawn-anchor.md](systems/survivor-spawn-anchor.md) |
 | Scene Restart Trigger | 1 -- Core Survivor Gameplay | Implemented | [systems/restart-trigger.md](systems/restart-trigger.md) |
 

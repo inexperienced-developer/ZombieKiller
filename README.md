@@ -8,6 +8,8 @@ A 4-player co-op and 4v4 versus zombie shooter where the infected coordinate -- 
 
 | System | Status | Doc |
 |--------|--------|-----|
+| SOLoader + SOConstants | Implemented | [gdd/systems/so-loader.md](gdd/systems/so-loader.md) |
+| Input Channel | Implemented | [gdd/systems/input-channel.md](gdd/systems/input-channel.md) |
 | Survivor Spawn Anchor | Implemented | [gdd/systems/survivor-spawn-anchor.md](gdd/systems/survivor-spawn-anchor.md) |
 | Scene Restart Trigger | Implemented | [gdd/systems/restart-trigger.md](gdd/systems/restart-trigger.md) |
 
