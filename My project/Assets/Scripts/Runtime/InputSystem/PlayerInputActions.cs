@@ -1083,9 +1083,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             ""id"": ""3b170b61-143f-46eb-bde1-7b3109fcedca"",
             ""actions"": [
                 {
-                    ""name"": ""RestartScene"",
+                    ""name"": ""ToggleSandboxDebug"",
                     ""type"": ""Button"",
-                    ""id"": ""aa427894-e3be-41e0-bead-69f441296cf3"",
+                    ""id"": ""ea7cfee0-a627-4678-ad00-2427501a9683"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -1095,6 +1095,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""name"": ""ResetPickups"",
                     ""type"": ""Button"",
                     ""id"": ""418893d9-b51a-425c-b588-390190f78ecd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""RestartScene"",
+                    ""type"": ""Button"",
+                    ""id"": ""aa427894-e3be-41e0-bead-69f441296cf3"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -1121,6 +1130,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""ResetPickups"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ef13ccbe-cc1e-4fb4-99bf-80f7af1f4c48"",
+                    ""path"": ""<Keyboard>/f1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""ToggleSandboxDebug"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1215,8 +1235,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_UI_TrackedDeviceOrientation = m_UI.FindAction("TrackedDeviceOrientation", throwIfNotFound: true);
         // Developer
         m_Developer = asset.FindActionMap("Developer", throwIfNotFound: true);
-        m_Developer_RestartScene = m_Developer.FindAction("RestartScene", throwIfNotFound: true);
+        m_Developer_ToggleSandboxDebug = m_Developer.FindAction("ToggleSandboxDebug", throwIfNotFound: true);
         m_Developer_ResetPickups = m_Developer.FindAction("ResetPickups", throwIfNotFound: true);
+        m_Developer_RestartScene = m_Developer.FindAction("RestartScene", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
@@ -1678,8 +1699,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     // Developer
     private readonly InputActionMap m_Developer;
     private List<IDeveloperActions> m_DeveloperActionsCallbackInterfaces = new List<IDeveloperActions>();
-    private readonly InputAction m_Developer_RestartScene;
+    private readonly InputAction m_Developer_ToggleSandboxDebug;
     private readonly InputAction m_Developer_ResetPickups;
+    private readonly InputAction m_Developer_RestartScene;
     /// <summary>
     /// Provides access to input actions defined in input action map "Developer".
     /// </summary>
@@ -1692,13 +1714,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public DeveloperActions(@PlayerInputActions wrapper) { m_Wrapper = wrapper; }
         /// <summary>
-        /// Provides access to the underlying input action "Developer/RestartScene".
+        /// Provides access to the underlying input action "Developer/ToggleSandboxDebug".
         /// </summary>
-        public InputAction @RestartScene => m_Wrapper.m_Developer_RestartScene;
+        public InputAction @ToggleSandboxDebug => m_Wrapper.m_Developer_ToggleSandboxDebug;
         /// <summary>
         /// Provides access to the underlying input action "Developer/ResetPickups".
         /// </summary>
         public InputAction @ResetPickups => m_Wrapper.m_Developer_ResetPickups;
+        /// <summary>
+        /// Provides access to the underlying input action "Developer/RestartScene".
+        /// </summary>
+        public InputAction @RestartScene => m_Wrapper.m_Developer_RestartScene;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1725,12 +1751,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         {
             if (instance == null || m_Wrapper.m_DeveloperActionsCallbackInterfaces.Contains(instance)) return;
             m_Wrapper.m_DeveloperActionsCallbackInterfaces.Add(instance);
-            @RestartScene.started += instance.OnRestartScene;
-            @RestartScene.performed += instance.OnRestartScene;
-            @RestartScene.canceled += instance.OnRestartScene;
+            @ToggleSandboxDebug.started += instance.OnToggleSandboxDebug;
+            @ToggleSandboxDebug.performed += instance.OnToggleSandboxDebug;
+            @ToggleSandboxDebug.canceled += instance.OnToggleSandboxDebug;
             @ResetPickups.started += instance.OnResetPickups;
             @ResetPickups.performed += instance.OnResetPickups;
             @ResetPickups.canceled += instance.OnResetPickups;
+            @RestartScene.started += instance.OnRestartScene;
+            @RestartScene.performed += instance.OnRestartScene;
+            @RestartScene.canceled += instance.OnRestartScene;
         }
 
         /// <summary>
@@ -1742,12 +1771,15 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="DeveloperActions" />
         private void UnregisterCallbacks(IDeveloperActions instance)
         {
-            @RestartScene.started -= instance.OnRestartScene;
-            @RestartScene.performed -= instance.OnRestartScene;
-            @RestartScene.canceled -= instance.OnRestartScene;
+            @ToggleSandboxDebug.started -= instance.OnToggleSandboxDebug;
+            @ToggleSandboxDebug.performed -= instance.OnToggleSandboxDebug;
+            @ToggleSandboxDebug.canceled -= instance.OnToggleSandboxDebug;
             @ResetPickups.started -= instance.OnResetPickups;
             @ResetPickups.performed -= instance.OnResetPickups;
             @ResetPickups.canceled -= instance.OnResetPickups;
+            @RestartScene.started -= instance.OnRestartScene;
+            @RestartScene.performed -= instance.OnRestartScene;
+            @RestartScene.canceled -= instance.OnRestartScene;
         }
 
         /// <summary>
@@ -2003,12 +2035,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     public interface IDeveloperActions
     {
         /// <summary>
-        /// Method invoked when associated input action "RestartScene" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "ToggleSandboxDebug" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnRestartScene(InputAction.CallbackContext context);
+        void OnToggleSandboxDebug(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "ResetPickups" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -2016,5 +2048,12 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnResetPickups(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "RestartScene" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnRestartScene(InputAction.CallbackContext context);
     }
 }

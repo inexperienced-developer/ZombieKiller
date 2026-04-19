@@ -30,9 +30,12 @@ The channel stays alive for the lifetime of the play session and disposes itself
 | Member | Purpose |
 |--------|---------|
 | `Player` | Access to the Player action map (Move, Look, Jump, Crouch, Restart, etc.) |
+| `Developer` | Access to the Developer action map (RestartScene, ResetPickups, ToggleSandboxDebug, etc.). Gated to `#if UNITY_EDITOR \|\| DEVELOPMENT_BUILD` -- the accessor does not exist in release builds. |
 | `Asset` | The underlying `InputActionAsset` (for settings menus that need to enumerate bindings) |
 | `SaveBindingOverrides()` | Persist current overrides to PlayerPrefs. Call from settings menu after a rebind. |
 | `ResetBindings()` | Clear all runtime overrides and delete the persisted record. Returns to asset defaults. |
+
+The `Developer` accessor was widened from `#if UNITY_EDITOR` to `#if UNITY_EDITOR || DEVELOPMENT_BUILD` in RFTC2-44 so Development Player builds can still drive debug hotkeys (F5 restart, ResetPickups, the sandbox debug overlay toggle). Release builds still have no Developer map, no dev hotkeys, and no dev logs.
 
 ### Consumer Pattern (recommended hybrid)
 

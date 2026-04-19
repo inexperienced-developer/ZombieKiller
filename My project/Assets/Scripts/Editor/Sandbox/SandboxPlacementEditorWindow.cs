@@ -118,17 +118,17 @@ namespace RaceForTheCure.Editor.Sandbox
 
         private void DrawMarkerOverlay(Rect canvasRect, MapCoordinateTransform transform)
         {
-            foreach (PickupMarker m in FindObjectsByType<PickupMarker>(FindObjectsSortMode.None))
+            foreach (PickupMarker m in FindObjectsByType<PickupMarker>(FindObjectsInactive.Include))
             {
                 Color color = m.Definition != null ? m.Definition.GizmoColor : missing_definition_color;
                 DrawOverlayDot(canvasRect, transform, m.Position, color);
             }
-            foreach (InfectedSpawnMarker m in FindObjectsByType<InfectedSpawnMarker>(FindObjectsSortMode.None))
+            foreach (InfectedSpawnMarker m in FindObjectsByType<InfectedSpawnMarker>(FindObjectsInactive.Include))
             {
                 Color color = _cachedPalette != null ? _cachedPalette.ColorFor(m.Kind) : missing_palette_color;
                 DrawOverlayDot(canvasRect, transform, m.Position, color);
             }
-            foreach (SurvivorSpawnAnchor a in FindObjectsByType<SurvivorSpawnAnchor>(FindObjectsSortMode.None))
+            foreach (SurvivorSpawnAnchor a in FindObjectsByType<SurvivorSpawnAnchor>(FindObjectsInactive.Include))
             {
                 DrawOverlayDot(canvasRect, transform, a.SpawnPosition, survivor_overlay_color);
             }

@@ -997,9 +997,9 @@
             "id": "3b170b61-143f-46eb-bde1-7b3109fcedca",
             "actions": [
                 {
-                    "name": "RestartScene",
+                    "name": "ToggleSandboxDebug",
                     "type": "Button",
-                    "id": "aa427894-e3be-41e0-bead-69f441296cf3",
+                    "id": "ea7cfee0-a627-4678-ad00-2427501a9683",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -1009,6 +1009,15 @@
                     "name": "ResetPickups",
                     "type": "Button",
                     "id": "418893d9-b51a-425c-b588-390190f78ecd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "RestartScene",
+                    "type": "Button",
+                    "id": "aa427894-e3be-41e0-bead-69f441296cf3",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -1035,6 +1044,17 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "ResetPickups",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ef13ccbe-cc1e-4fb4-99bf-80f7af1f4c48",
+                    "path": "<Keyboard>/f1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ToggleSandboxDebug",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

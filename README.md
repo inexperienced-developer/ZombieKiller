@@ -12,7 +12,8 @@ A 4-player co-op and 4v4 versus zombie shooter where the infected coordinate -- 
 | Input Channel | Implemented | [gdd/systems/input-channel.md](gdd/systems/input-channel.md) |
 | Survivor Spawn Anchor | Implemented | [gdd/systems/survivor-spawn-anchor.md](gdd/systems/survivor-spawn-anchor.md) |
 | Scene Restart Trigger | Implemented | [gdd/systems/restart-trigger.md](gdd/systems/restart-trigger.md) |
-| Sandbox Placement (pickups + spawn markers + editor window) | Implemented | [docs/systems/sandbox-placement.md](docs/systems/sandbox-placement.md) |
+| Sandbox Placement (pickups + spawn markers + editor window) | Implemented | [gdd/systems/sandbox-placement.md](gdd/systems/sandbox-placement.md) |
+| Sandbox Debug Triggers | Implemented | [gdd/systems/sandbox-debug-triggers.md](gdd/systems/sandbox-debug-triggers.md) |
 
 ## Maps
 

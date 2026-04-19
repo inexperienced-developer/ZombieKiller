@@ -9,5 +9,10 @@ namespace RaceForTheCure.ScriptableObjects.Utilities
         private const string input_path = path + "Input/";
         public const string INPUT_CHANNEL = input_path + "InputChannel";
         #endregion
+
+        #region Sandbox
+        private const string sandbox_path = path + "Sandbox/";
+        public const string SANDBOX_DEBUG_CHANNEL = sandbox_path + "SandboxDebugChannel";
+        #endregion
     }
 }

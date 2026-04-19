@@ -38,7 +38,7 @@ namespace RaceForTheCure.Sandbox
             }
         }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private void Update()
         {
             if (!_inputEnabled) return;

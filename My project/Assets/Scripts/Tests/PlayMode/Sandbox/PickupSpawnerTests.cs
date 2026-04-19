@@ -92,8 +92,8 @@ namespace RaceForTheCure.Tests.PlayMode.Sandbox
             PickupSpawner spawner = CreateSpawner();
             yield return null;
 
-            HashSet<int> oldInstanceIds = new HashSet<int>();
-            foreach (GameObject go in spawner.SpawnedInstances) oldInstanceIds.Add(go.GetInstanceID());
+            HashSet<EntityId> oldInstanceIds = new HashSet<EntityId>();
+            foreach (GameObject go in spawner.SpawnedInstances) oldInstanceIds.Add(go.GetEntityId());
 
             spawner.Respawn();
             yield return null;
@@ -102,7 +102,7 @@ namespace RaceForTheCure.Tests.PlayMode.Sandbox
 
             foreach (GameObject go in spawner.SpawnedInstances)
             {
-                Assert.IsFalse(oldInstanceIds.Contains(go.GetInstanceID()), "Post-respawn instances must be fresh objects");
+                Assert.IsFalse(oldInstanceIds.Contains(go.GetEntityId()), "Post-respawn instances must be fresh objects");
             }
         }
 

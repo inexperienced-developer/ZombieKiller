@@ -16,6 +16,8 @@ Living game design documentation. This is the authoritative reference for what e
 | Input Channel | 1 -- Core Survivor Gameplay (pre-work for Epic 18) | Implemented | [systems/input-channel.md](systems/input-channel.md) |
 | Survivor Spawn Anchor | 1 -- Core Survivor Gameplay | Implemented | [systems/survivor-spawn-anchor.md](systems/survivor-spawn-anchor.md) |
 | Scene Restart Trigger | 1 -- Core Survivor Gameplay | Implemented | [systems/restart-trigger.md](systems/restart-trigger.md) |
+| Sandbox Placement | 1 -- Core Survivor Gameplay | Implemented | [systems/sandbox-placement.md](systems/sandbox-placement.md) |
+| Sandbox Debug Triggers | 1 -- Core Survivor Gameplay | Implemented | [systems/sandbox-debug-triggers.md](systems/sandbox-debug-triggers.md) |
 
 ---
 
