@@ -6,7 +6,7 @@ namespace RaceForTheCure.ScriptableObjects.Utilities
         private const string path = "ScriptableObjects/";
 
         #region Input
-        private const string input_path = "Input/";
+        private const string input_path = path + "Input/";
         public const string INPUT_CHANNEL = input_path + "InputChannel";
         #endregion
     }

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c09a0771a459ba141a0b0a8a5cb410a4, type: 3}
+  m_Name: Def_Weapon_T1Pistol
+  m_EditorClassIdentifier: RaceForTheCure.Runtime::RaceForTheCure.Sandbox.Pickups.PickupDefinition
+  _displayName: T1 Pistol (placeholder)
+  _prefab: {fileID: 8456317686636686266, guid: 08cb2a183154b314985afe9829ac79b1, type: 3}
+  _gizmoColor: {r: 0.78431374, g: 0.2901961, b: 0.2901961, a: 1}
+  _kind: 0

@@ -49,13 +49,13 @@ namespace RaceForTheCure.Tests.Sandbox
         }
 
         [Test]
-        public void FindSpawnAnchor_NoneInScene_ReturnsNull()
+        public void FindSpawnAnchor_NoneInScene_ReturnsEmptyArray()
         {
             Object.DestroyImmediate(_gameObject);
 
-            SurvivorSpawnAnchor found = Object.FindFirstObjectByType<SurvivorSpawnAnchor>();
+            SurvivorSpawnAnchor[] found = Object.FindObjectsByType<SurvivorSpawnAnchor>(FindObjectsSortMode.None);
 
-            Assert.IsNull(found);
+            Assert.AreEqual(0, found.Length);
         }
     }
 }

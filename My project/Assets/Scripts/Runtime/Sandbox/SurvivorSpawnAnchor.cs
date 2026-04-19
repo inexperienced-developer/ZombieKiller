@@ -3,24 +3,13 @@ using UnityEngine;
 namespace RaceForTheCure.Sandbox
 {
     /// <summary>
-    /// Marks the survivor spawn position in a scene.
-    /// Place one instance in the scene at the desired spawn location.
+    /// Marks a survivor spawn position. Multiple instances per scene are allowed.
     /// </summary>
     public class SurvivorSpawnAnchor : MonoBehaviour
     {
         [SerializeField] private float _gizmoRadius = 0.5f;
         [SerializeField] private float _gizmoArrowLength = 1.5f;
-        [SerializeField] private string _gizmoColorHex = "#350a69";
-
-        private Color _gizmoColor
-        {
-            get
-            {
-                ColorUtility.TryParseHtmlString($"{_gizmoColorHex}", out Color c);
-                c.a = 0.8f;
-                return c;
-            }
-        }
+        [SerializeField] private Color _gizmoColor;
 
         public Vector3 SpawnPosition => transform.position;
         public Quaternion SpawnRotation => transform.rotation;

@@ -1,5 +1,6 @@
 ﻿<Solution>
-  <Project Path="RaceForTheCure.Runtime.csproj" />
-  <Project Path="RaceForTheCure.Tests.PlayMode.csproj" />
   <Project Path="RaceForTheCure.Tests.EditMode.csproj" />
+  <Project Path="RaceForTheCure.Runtime.csproj" />
+  <Project Path="RaceForTheCure.Editor.csproj" />
+  <Project Path="RaceForTheCure.Tests.PlayMode.csproj" />
 </Solution>

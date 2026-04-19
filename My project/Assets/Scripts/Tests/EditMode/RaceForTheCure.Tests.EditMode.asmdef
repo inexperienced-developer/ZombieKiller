@@ -3,6 +3,7 @@
     "rootNamespace": "RaceForTheCure.Tests",
     "references": [
         "RaceForTheCure.Runtime",
+        "RaceForTheCure.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

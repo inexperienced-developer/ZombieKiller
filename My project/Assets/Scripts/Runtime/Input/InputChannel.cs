@@ -15,6 +15,9 @@ namespace RaceForTheCure.Input
         private const string bindings_prefs_key = "RFTC_InputBindingOverrides";
         private PlayerInputActions _actions;
         public PlayerInputActions.PlayerActions Player => EnsureInitialized().Player;
+#if UNITY_EDITOR
+        public PlayerInputActions.DeveloperActions Developer => EnsureInitialized().Developer;
+#endif
         public InputActionAsset Asset => EnsureInitialized().asset;
 
         /// <summary>
@@ -60,7 +63,7 @@ namespace RaceForTheCure.Input
             if (_actions != null)
             {
                 _actions.Disable();
-                _actions.Dispose();
+                if (Application.isPlaying) _actions.Dispose();
                 _actions = null;
             }
         }

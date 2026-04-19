@@ -12,6 +12,7 @@ A 4-player co-op and 4v4 versus zombie shooter where the infected coordinate -- 
 | Input Channel | Implemented | [gdd/systems/input-channel.md](gdd/systems/input-channel.md) |
 | Survivor Spawn Anchor | Implemented | [gdd/systems/survivor-spawn-anchor.md](gdd/systems/survivor-spawn-anchor.md) |
 | Scene Restart Trigger | Implemented | [gdd/systems/restart-trigger.md](gdd/systems/restart-trigger.md) |
+| Sandbox Placement (pickups + spawn markers + editor window) | Implemented | [docs/systems/sandbox-placement.md](docs/systems/sandbox-placement.md) |
 
 ## Maps
 
@@ -46,7 +47,7 @@ L4D2Clone/
 
 1. Open the Unity project at `My project/` in Unity 6000.4.2f1 or later.
 2. Let the project import and compile.
-3. Open `Assets/Scenes/Test/Sandbox.unity` to explore the test map.
+3. Open `Assets/Scenes/00-Sandbox.unity` to explore the test map.
 4. Press Play. Press **F5** at any time to reload the scene.
 
 ## Running Tests
