@@ -2,7 +2,7 @@
 
 **Epic:** 1 -- Core Survivor Gameplay Slice (pre-work for Epic 18 -- UI, Settings, Input)
 **Status:** Implemented
-**Last updated:** 2026-04-18
+**Last updated:** 2026-04-25
 
 ## Design Intent
 
@@ -29,7 +29,7 @@ The channel stays alive for the lifetime of the play session and disposes itself
 
 | Member | Purpose |
 |--------|---------|
-| `Player` | Access to the Player action map (Move, Look, Jump, Crouch, Restart, etc.) |
+| `Player` | Access to the Player action map (Move, Look, Jump, Crouch, Walk, Attack, Interact, Previous, Next, etc.) |
 | `Developer` | Access to the Developer action map (RestartScene, ResetPickups, ToggleSandboxDebug, etc.). Gated to `#if UNITY_EDITOR \|\| DEVELOPMENT_BUILD` -- the accessor does not exist in release builds. |
 | `Asset` | The underlying `InputActionAsset` (for settings menus that need to enumerate bindings) |
 | `SaveBindingOverrides()` | Persist current overrides to PlayerPrefs. Call from settings menu after a rebind. |
@@ -52,15 +52,29 @@ private InputChannel InputChannel
     }
 }
 
-// Reading state each frame
+// Edge-triggered (one frame on press) -- e.g., Jump
 private void Update()
 {
     if (InputChannel.Player.Jump.triggered) { /* ... */ }
 }
 
+// Held bool (true every frame the key is down) -- e.g., Walk, Crouch
+public bool Walk => InputChannel.Player.Walk.IsPressed();
+public bool Crouch => InputChannel.Player.Crouch.IsPressed();
+
 // Or polling an analog axis
 public Vector2 Move => InputChannel.Player.Move.ReadValue<Vector2>();
 ```
+
+### PlayerInput Wrapper
+
+The shared `PlayerInput` MonoBehaviour at `Assets/Scripts/Runtime/Player/Input/PlayerInput.cs` exposes per-frame snapshots of the most-used Player actions: `Move`, `Look`, `Jump`, `Crouch`, `Walk`. As of RFTC2-2:
+
+- `Walk` was added (held bool, default key LeftShift on K&M).
+- `Crouch` migrated from `.triggered` (one-frame edge) to `.IsPressed()` (held bool) so [SurvivorLocomotion](survivor-locomotion.md) can read it as "is the survivor currently crouched?" each frame instead of latching state itself.
+- All input properties are `virtual` so test fixtures can subclass `PlayerInput` and return synthetic values without driving the real Input System -- enables PlayMode locomotion tests to assert behavior under controlled inputs.
+
+The `Sprint` action is also defined in the `.inputactions` asset (LeftShift on K&M, leftStickPress on gamepad) but is **not** consumed by any code. It predates the run-default / walk-modifier design. Removal is deferred to a follow-up cleanup so the change is isolated.
 
 ## Technical Implementation
 
@@ -82,7 +96,7 @@ The `Resources/` prefix is required for [SOLoader](so-loader.md) to resolve the 
 
 ## Integration Points
 
-- **Consumed by:** `RestartTrigger`, `PlayerInput`, and future systems that need input.
+- **Consumed by:** `RestartTrigger`, `PlayerInput` (which in turn feeds [SurvivorLocomotion](survivor-locomotion.md) and [SurvivorLook](survivor-look.md)), and future systems that need input.
 - **Depends on:** `UnityEngine.InputSystem`, the `PlayerInputActions` generated class, `PlayerPrefs`, [SOLoader](so-loader.md) (for the hybrid fallback pattern).
 
 ## Settings Menu (Future Work)
