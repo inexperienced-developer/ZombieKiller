@@ -22,9 +22,10 @@ namespace RaceForTheCure.Input
             }
         }
 
-        public Vector2 Move => InputChannel.Player.Move.ReadValue<Vector2>();
-        public Vector2 Look => InputChannel.Player.Look.ReadValue<Vector2>();
-        public bool Jump => InputChannel.Player.Jump.triggered;
-        public bool Crouch => InputChannel.Player.Crouch.triggered;
+        public virtual Vector2 Move => InputChannel.Player.Move.ReadValue<Vector2>();
+        public virtual Vector2 Look => InputChannel.Player.Look.ReadValue<Vector2>();
+        public virtual bool Jump => InputChannel.Player.Jump.triggered;
+        public virtual bool Crouch => InputChannel.Player.Crouch.IsPressed();
+        public virtual bool Walk => InputChannel.Player.Walk.IsPressed();
     }
 }
